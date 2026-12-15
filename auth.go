@@ -265,6 +265,9 @@ func maybePDSClient(ctx context.Context, cmd *cli.Command) (*pdsclient.PDSClient
 	if err == ErrNoAuthSession {
 		return nil, nil
 	}
+	if err != nil {
+		return nil, err
+	}
 	pc := pdsclient.PDSClient{
 		APIClient:  client,
 		AccountDID: *client.AccountDID,
